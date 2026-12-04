@@ -1,16 +1,15 @@
 # Screenshots for section 6 of the report
 
-Save the six captures here, with these exact names, and they can be inserted into
-the report automatically:
+Three captures, all taken from this project on your own machine. No GitHub needed.
 
-| File | What to capture | Page |
-| --- | --- | --- |
-| `01-branches.png` | The two branches, `main` and `feature/show-pending-tasks` | https://github.com/yassine-tarki/task-manager/branches |
-| `02-pull-request.png` | Pull Request #1 with its title, description and "Merged" badge | https://github.com/yassine-tarki/task-manager/pull/1 |
-| `03-review.png` | The review comment on the Pull Request | https://github.com/yassine-tarki/task-manager/pull/1#pullrequestreview-6193670330 |
-| `04-commits.png` | The commit list on `main`, one commit per feature | https://github.com/yassine-tarki/task-manager/commits/main |
-| `05-graph.png` | The graph: the branch leaving `main` and merging back | https://github.com/yassine-tarki/task-manager/network |
-| `06-main-py.png` | `main.py` on `main`, showing the Version 2 functions | https://github.com/yassine-tarki/task-manager/blob/main/main.py |
+| File | What to capture |
+| --- | --- |
+| `01-vscode-main-py.png` | `main.py` open in VS Code, scrolled to the Version 2 functions (`edit_task`, `delete_task`, `complete_task`) |
+| `02-program-running.png` | A terminal running the program: add a task, mark one completed, use option 7 |
+| `03-git-graph.png` | A terminal showing `git log --oneline --graph --all` in this folder |
 
-On a Mac, `Cmd + Shift + 4` then drag captures a region; the file lands on the
-Desktop and can be renamed and moved here. `.jpg` instead of `.png` is fine.
+For the third one, run this in the project folder and screenshot the output:
+
+    git log --oneline --graph --all --decorate
+
+On a Mac, `Cmd + Shift + 4` then drag captures a region. `.jpg` is fine too.
