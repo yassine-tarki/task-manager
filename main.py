@@ -1,5 +1,5 @@
 # Task Manager - a simple console application to manage daily tasks.
-# Course: Collaborative Tools with Git / GitHub - Part 1
+# Course: Collaborative Tools with Git / GitHub - Part 2 (Version 2)
 
 # The list that holds all the tasks.
 # Each task is a dictionary, for example: {"title": "Review Python"}
@@ -10,7 +10,25 @@ tasks = []
 def show_menu():
     print()
     print("=== TASK MANAGER ===")
-    print("1. Add a task   2. Display   3. Search   0. Exit")
+    print("1. Add a task   2. Display   3. Search   4. Edit a task   0. Exit")
+
+
+def ask_task_number():
+    # Ask for a task number and return its position in the list (0, 1, 2 ...).
+    # Returns None and prints a clear message when the number does not exist,
+    # so that the program never stops because of a wrong answer.
+    if len(tasks) == 0:
+        print("The task list is empty.")
+        return None
+    answer = input("Task number: ").strip()
+    if not answer.isdigit():
+        print("Error: please type a task number (a whole number).")
+        return None
+    number = int(answer)
+    if number < 1 or number > len(tasks):
+        print(f"Error: task number {number} does not exist (choose from 1 to {len(tasks)}).")
+        return None
+    return number - 1
 
 
 def add_task():
@@ -48,6 +66,20 @@ def search_tasks():
         print(f'No task contains "{keyword}".')
 
 
+def edit_task():
+    display_tasks()
+    index = ask_task_number()
+    if index is None:
+        return
+    print(f"Current title: {tasks[index]['title']}")
+    new_title = input("New title: ").strip()
+    if new_title == "":
+        print("Error: the title cannot be empty. Nothing was changed.")
+        return
+    tasks[index]["title"] = new_title
+    print("Task updated successfully.")
+
+
 def main():
     choice = ""
     while choice != "0":
@@ -59,10 +91,12 @@ def main():
             display_tasks()
         elif choice == "3":
             search_tasks()
+        elif choice == "4":
+            edit_task()
         elif choice == "0":
             print("Goodbye!")
         else:
-            print("Error: invalid option. Please choose 1, 2, 3 or 0.")
+            print("Error: invalid option. Please choose a number from the menu.")
 
 
 main()
