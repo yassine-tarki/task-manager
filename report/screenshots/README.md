@@ -1,15 +1,14 @@
 # Screenshots for section 6 of the report
 
-Three captures, all taken from this project on your own machine. No GitHub needed.
+Save the five captures here with these exact names.
 
-| File | What to capture |
+| File | What it shows |
 | --- | --- |
-| `01-vscode-main-py.png` | `main.py` open in VS Code, scrolled to the Version 2 functions (`edit_task`, `delete_task`, `complete_task`) |
-| `02-program-running.png` | A terminal running the program: add a task, mark one completed, use option 7 |
-| `03-git-graph.png` | A terminal showing `git log --oneline --graph --all` in this folder |
+| `01-branches.png` | The branch list: `main` and `feature/show-pending-tasks` |
+| `02-pull-request.png` | Pull Request #1 with the "Merged" badge |
+| `03-review.png` | The review comment on the Pull Request |
+| `04-commits.png` | The commit list on `main` |
+| `05-graph.png` | The commit graph with the branch merging back |
 
-For the third one, run this in the project folder and screenshot the output:
-
-    git log --oneline --graph --all --decorate
-
-On a Mac, `Cmd + Shift + 4` then drag captures a region. `.jpg` is fine too.
+The source code of `main.py` is already in the report as Appendix C, so no
+screenshot of the file is needed.

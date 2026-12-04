@@ -101,11 +101,15 @@ Appendix A is a transcript of a full session in the terminal, showing every
 Version 2 option in use. Appendix B lists the state of the repository: the two
 branches, the Pull Request with its review and merge, and the commits on `main`.
 
-![`main.py` open in VS Code, showing the Version 2 functions](screenshots/01-vscode-main-py.png)
+![The two branches of the repository: `main` and `feature/show-pending-tasks`](screenshots/01-branches.png)
 
-![The application running in the terminal](screenshots/02-program-running.png)
+![Pull Request #1, merged into `main` from the contribution branch](screenshots/02-pull-request.png)
 
-![`git log --oneline --graph --all`: the branch leaving `main` and merging back](screenshots/03-git-graph.png)
+![The review comment left on the Pull Request before merging](screenshots/03-review.png)
+
+![The commits on `main`, one per feature](screenshots/04-commits.png)
+
+![The commit graph: the branch leaving `main` and being merged back](screenshots/05-graph.png)
 
 ## Appendix A — Terminal session
 
