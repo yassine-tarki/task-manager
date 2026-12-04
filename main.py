@@ -19,7 +19,8 @@ def show_menu():
     print()
     print("=== TASK MANAGER ===")
     print("1. Add a task   2. Display   3. Search")
-    print("4. Edit a task   5. Delete a task   6. Mark as completed   0. Exit")
+    print("4. Edit a task   5. Delete a task   6. Mark as completed")
+    print("7. Show the tasks to do   0. Exit")
 
 
 def ask_task_number():
@@ -159,6 +160,22 @@ def complete_task():
     print(f'Task "{tasks[index]["title"]}" marked as completed.')
 
 
+def show_pending_tasks():
+    # Show only the tasks that are not completed yet.
+    if len(tasks) == 0:
+        print("The task list is empty.")
+        return
+    found = False
+    for number, task in enumerate(tasks, start=1):
+        if not task["completed"]:
+            if not found:
+                print("--- Tasks still to do ---")
+            print(f"{number}. {task['title']}")
+            found = True
+    if not found:
+        print("Well done: every task is completed.")
+
+
 def main():
     load_tasks()
     choice = ""
@@ -177,6 +194,8 @@ def main():
             delete_task()
         elif choice == "6":
             complete_task()
+        elif choice == "7":
+            show_pending_tasks()
         elif choice == "0":
             print("Goodbye!")
         else:
