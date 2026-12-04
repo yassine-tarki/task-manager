@@ -2,7 +2,8 @@
 # Course: Collaborative Tools with Git / GitHub - Part 2 (Version 2)
 
 # The list that holds all the tasks.
-# Each task is a dictionary, for example: {"title": "Review Python"}
+# Each task is a dictionary, for example:
+#     {"title": "Review Python", "completed": False}
 # A task's number is its position in the list (the first task is number 1).
 tasks = []
 
@@ -11,7 +12,7 @@ def show_menu():
     print()
     print("=== TASK MANAGER ===")
     print("1. Add a task   2. Display   3. Search")
-    print("4. Edit a task   5. Delete a task   0. Exit")
+    print("4. Edit a task   5. Delete a task   6. Mark as completed   0. Exit")
 
 
 def ask_task_number():
@@ -32,12 +33,19 @@ def ask_task_number():
     return number - 1
 
 
+def status_of(task):
+    # Text shown in front of a task title.
+    if task["completed"]:
+        return "Completed"
+    return "To Do"
+
+
 def add_task():
     title = input("Task title: ").strip()
     if title == "":
         print("Error: the title cannot be empty.")
         return
-    tasks.append({"title": title})
+    tasks.append({"title": title, "completed": False})
     print("Task added successfully.")
 
 
@@ -47,7 +55,7 @@ def display_tasks():
         return
     print("--- Your tasks ---")
     for number, task in enumerate(tasks, start=1):
-        print(f"{number}. {task['title']}")
+        print(f"{number}. [{status_of(task)}] {task['title']}")
 
 
 def search_tasks():
@@ -61,7 +69,7 @@ def search_tasks():
         if keyword.lower() in task["title"].lower():
             if not found:
                 print("--- Tasks found ---")
-            print(f"{number}. {task['title']}")
+            print(f"{number}. [{status_of(task)}] {task['title']}")
             found = True
     if not found:
         print(f'No task contains "{keyword}".')
@@ -96,6 +104,18 @@ def delete_task():
     print(f'Task "{title}" deleted successfully.')
 
 
+def complete_task():
+    display_tasks()
+    index = ask_task_number()
+    if index is None:
+        return
+    if tasks[index]["completed"]:
+        print("This task is already marked as completed.")
+        return
+    tasks[index]["completed"] = True
+    print(f'Task "{tasks[index]["title"]}" marked as completed.')
+
+
 def main():
     choice = ""
     while choice != "0":
@@ -111,6 +131,8 @@ def main():
             edit_task()
         elif choice == "5":
             delete_task()
+        elif choice == "6":
+            complete_task()
         elif choice == "0":
             print("Goodbye!")
         else:
