@@ -101,10 +101,17 @@ Appendix A is a transcript of a full session in the terminal, showing every
 Version 2 option in use. Appendix B lists the state of the repository: the two
 branches, the Pull Request with its review and merge, and the commits on `main`.
 
-*(Insert your GitHub screenshots here. Six captures, taken from the pages listed in
-the submission note: the branch list, Pull Request #1 with its "Merged" badge, the
-review comment, the commit list on `main`, the commit graph, and the merged file in
-`main.py`.)*
+![The two branches of the repository: `main` and the contribution branch](screenshots/01-branches.png)
+
+![Pull Request #1, merged into `main`](screenshots/02-pull-request.png)
+
+![The review comment left on the Pull Request](screenshots/03-review.png)
+
+![The commits on `main`, one per feature](screenshots/04-commits.png)
+
+![The branch leaving `main` and being merged back](screenshots/05-graph.png)
+
+![`main.py` on `main` after the merge](screenshots/06-main-py.png)
 
 ## Appendix A — Terminal session
 
