@@ -68,7 +68,7 @@ The Version 2 features were committed one by one on `main`. A further improvemen
 | 3. Publish the branch | `git push -u origin feature/show-pending-tasks` |
 | 4. Pull Request targeting `main` | Pull Request #1 |
 | 5. Review the changes | Comment on the Pull Request listing what was checked in the diff |
-| 6. Merge | Merge commit `3e84050` on `main` |
+| 6. Merge | Merge commit `6e8246f` on `main` |
 | 7. Update the local copy | `git switch main` then `git pull origin main` |
 
 The branch was deliberately **not** deleted after the merge, so the contribution
@@ -76,13 +76,13 @@ branch, the Pull Request and the merge commit all stay visible in the repository
 
 | Commit | Message |
 | --- | --- |
-| `e59d3fe` | Add task editing feature |
-| `4e48659` | Add task deletion feature |
-| `88f0cea` | Add mark as completed feature |
-| `d358591` | Save and reload tasks using a JSON file |
-| `64075bf` | Update README for version 2 |
-| `fe368ad` | Add an option to show only the tasks to do *(on the branch)* |
-| `3e84050` | Merge pull request #1 *(branch merged into `main`)* |
+| `6d63811` | Add task editing feature |
+| `b40ffa3` | Add task deletion feature |
+| `93c6f15` | Add mark as completed feature |
+| `2a673b2` | Save and reload tasks using a JSON file |
+| `fd09af6` | Update README for version 2 |
+| `6f7a665` | Add an option to show only the tasks to do *(on the branch)* |
+| `6e8246f` | Merge pull request #1 *(branch merged into `main`)* |
 
 Each feature is a separate commit, so the history shows what was added at each step.
 

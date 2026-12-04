@@ -63,5 +63,5 @@ were all carried out on this repository under the account `yassine-tarki`.
 | Publish the branch | `git push -u origin feature/show-pending-tasks` |
 | Open the Pull Request | [#1](https://github.com/yassine-tarki/task-manager/pull/1), targeting `main` |
 | Review the changes | comment left on the Pull Request diff |
-| Merge | merge commit `3e84050` on `main` |
+| Merge | merge commit `6e8246f` on `main` |
 | Update the local copy | `git switch main` then `git pull origin main` |
