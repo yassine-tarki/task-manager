@@ -95,8 +95,137 @@ another student's repository. What is demonstrated instead is the same workflow 
 my own repository — a branch separate from `main`, a Pull Request targeting `main`,
 a review comment, a merge, and `git pull` to update the local copy.
 
-## 6. Screenshots
+## 6. Evidence
 
-*(Insert your screenshots here. Suggested captures: the two branches on GitHub; Pull
-Request #1 with its "Merged" badge; the review comment; the commit list on `main`
-showing the merge commit; the commit graph; the program running in the terminal.)*
+Appendix A is a transcript of a full session in the terminal, showing every
+Version 2 option in use. Appendix B lists the state of the repository: the two
+branches, the Pull Request with its review and merge, and the commits on `main`.
+
+*(Insert your GitHub screenshots here. Six captures, taken from the pages listed in
+the submission note: the branch list, Pull Request #1 with its "Merged" badge, the
+review comment, the commit list on `main`, the commit graph, and the merged file in
+`main.py`.)*
+
+## Appendix A — Terminal session
+
+Recorded from a real run. The repeated menu is shown as `[menu]` after the first
+time, to keep the transcript short.
+
+```
+=== TASK MANAGER ===
+1. Add a task   2. Display   3. Search
+4. Edit a task   5. Delete a task   6. Mark as completed
+7. Show the tasks to do   0. Exit
+Your choice: 1
+Task title: Revise the Git commands
+Task added successfully.
+
+[menu]
+Your choice: 1
+Task title: Finish the Python report
+Task added successfully.
+
+[menu]
+Your choice: 1
+Task title: Read chapter 4
+Task added successfully.
+
+[menu]
+Your choice: 2
+--- Your tasks ---
+1. [To Do] Revise the Git commands
+2. [To Do] Finish the Python report
+3. [To Do] Read chapter 4
+
+[menu]
+Your choice: 4
+--- Your tasks ---
+1. [To Do] Revise the Git commands
+2. [To Do] Finish the Python report
+3. [To Do] Read chapter 4
+Task number: 3
+Current title: Read chapter 4
+New title: Read chapters 4 and 5
+Task updated successfully.
+
+[menu]
+Your choice: 6
+--- Your tasks ---
+1. [To Do] Revise the Git commands
+2. [To Do] Finish the Python report
+3. [To Do] Read chapters 4 and 5
+Task number: 1
+Task "Revise the Git commands" marked as completed.
+
+[menu]
+Your choice: 2
+--- Your tasks ---
+1. [Completed] Revise the Git commands
+2. [To Do] Finish the Python report
+3. [To Do] Read chapters 4 and 5
+
+[menu]
+Your choice: 7
+--- Tasks still to do ---
+2. Finish the Python report
+3. Read chapters 4 and 5
+
+[menu]
+Your choice: 5
+--- Your tasks ---
+1. [Completed] Revise the Git commands
+2. [To Do] Finish the Python report
+3. [To Do] Read chapters 4 and 5
+Task number: 2
+Really delete "Finish the Python report"? (y/n): y
+Task "Finish the Python report" deleted successfully.
+
+[menu]
+Your choice: 2
+--- Your tasks ---
+1. [Completed] Revise the Git commands
+2. [To Do] Read chapters 4 and 5
+
+[menu]
+Your choice: 4
+--- Your tasks ---
+1. [Completed] Revise the Git commands
+2. [To Do] Read chapters 4 and 5
+Task number: 99
+Error: task number 99 does not exist (choose from 1 to 2).
+
+[menu]
+Your choice: 0
+Goodbye!
+```
+
+## Appendix B — Repository evidence
+
+```
+Repository : https://github.com/yassine-tarki/task-manager  (public)
+Branches   : feature/show-pending-tasks, main
+
+Pull Request #1
+  Title     : Add an option to show only the tasks to do
+  URL       : https://github.com/yassine-tarki/task-manager/pull/1
+  From      : feature/show-pending-tasks  ->  main
+  State     : MERGED
+  Opened    : 2026-12-04T17:34:00Z
+  Merged    : 2026-12-04T17:34:43Z
+  Author    : yassine-tarki
+  Review    : 1 review (state: COMMENTED, by "yassine-tarki")
+
+Commits on main (newest first)
+  212c768  04 Dec 2026  Update the commit references after rewriting the history
+  93a2864  04 Dec 2026  Add the Part 2 report
+  4281f57  04 Dec 2026  Document option 7 and the Git workflow used
+  6e8246f  04 Dec 2026  Merge pull request #1 from yassine-tarki/feature/show-pending-tasks
+  6f7a665  04 Dec 2026  Add an option to show only the tasks to do
+  fd09af6  04 Dec 2026  Update README for version 2
+  1e74872  04 Dec 2026  Show the empty list message only once
+  2a673b2  04 Dec 2026  Save and reload tasks using a JSON file
+  93c6f15  04 Dec 2026  Add mark as completed feature
+  b40ffa3  04 Dec 2026  Add task deletion feature
+  6d63811  04 Dec 2026  Add task editing feature
+  82d3daa  15 Nov 2026  Remove .gitignore
+```
