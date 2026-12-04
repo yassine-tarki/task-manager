@@ -36,7 +36,7 @@
 
 - [x] Name on page 1 of the report
 - [ ] Add your **Student ID** on page 1 of the report
-- [ ] Insert the six screenshots in section 6 of the report (links below)
+- [x] The five screenshots are in section 6 of the report
 - [x] Repository is public — the teacher can open it without being added
 - [x] Links in the report and in the message are correct
 
