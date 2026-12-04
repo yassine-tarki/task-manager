@@ -1,6 +1,13 @@
 # Task Manager - a simple console application to manage daily tasks.
 # Course: Collaborative Tools with Git / GitHub - Part 2 (Version 2)
 
+import json
+import os
+
+# The tasks are saved in this file so that they are still there
+# the next time the program is started.
+DATA_FILE = "tasks.json"
+
 # The list that holds all the tasks.
 # Each task is a dictionary, for example:
 #     {"title": "Review Python", "completed": False}
@@ -33,6 +40,38 @@ def ask_task_number():
     return number - 1
 
 
+def save_tasks():
+    # Write the whole task list to the JSON file.
+    try:
+        with open(DATA_FILE, "w", encoding="utf-8") as file:
+            json.dump(tasks, file, indent=2, ensure_ascii=False)
+    except OSError:
+        print(f"Warning: the tasks could not be saved in {DATA_FILE}.")
+
+
+def load_tasks():
+    # Read the tasks saved by a previous run, if the file exists.
+    if not os.path.exists(DATA_FILE):
+        return
+    try:
+        with open(DATA_FILE, "r", encoding="utf-8") as file:
+            saved_tasks = json.load(file)
+    except (OSError, ValueError):
+        print(f"Warning: {DATA_FILE} cannot be read. Starting with an empty list.")
+        return
+    if not isinstance(saved_tasks, list):
+        print(f"Warning: {DATA_FILE} does not contain a task list. Starting with an empty list.")
+        return
+    for task in saved_tasks:
+        # Keep only the lines that really look like a task.
+        if isinstance(task, dict) and "title" in task:
+            tasks.append({
+                "title": task["title"],
+                "completed": bool(task.get("completed", False)),
+            })
+    print(f"{len(tasks)} task(s) loaded from {DATA_FILE}.")
+
+
 def status_of(task):
     # Text shown in front of a task title.
     if task["completed"]:
@@ -46,6 +85,7 @@ def add_task():
         print("Error: the title cannot be empty.")
         return
     tasks.append({"title": title, "completed": False})
+    save_tasks()
     print("Task added successfully.")
 
 
@@ -86,6 +126,7 @@ def edit_task():
         print("Error: the title cannot be empty. Nothing was changed.")
         return
     tasks[index]["title"] = new_title
+    save_tasks()
     print("Task updated successfully.")
 
 
@@ -101,6 +142,7 @@ def delete_task():
         print("Deletion cancelled.")
         return
     tasks.pop(index)
+    save_tasks()
     print(f'Task "{title}" deleted successfully.')
 
 
@@ -113,10 +155,12 @@ def complete_task():
         print("This task is already marked as completed.")
         return
     tasks[index]["completed"] = True
+    save_tasks()
     print(f'Task "{tasks[index]["title"]}" marked as completed.')
 
 
 def main():
+    load_tasks()
     choice = ""
     while choice != "0":
         show_menu()
