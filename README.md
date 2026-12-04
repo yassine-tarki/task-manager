@@ -20,6 +20,7 @@ Current version: **Version 2** (Part 2 of the Git / GitHub project)
 - **4. Edit a task**: select a task by its number and replace its title
 - **5. Delete a task**: select a task by its number, confirm with `y`, and remove it
 - **6. Mark as completed**: a task is shown as `[To Do]` or `[Completed]`
+- **7. Show the tasks to do**: lists only the tasks that are not completed yet
 - **Saving (extension)**: tasks are saved in `tasks.json` and reloaded on the next run
 
 A task number that does not exist shows a clear message and the program keeps running.
@@ -46,13 +47,21 @@ task is added. Delete it to start again from an empty list.
 - [x] Added the Edit, Delete and Mark as completed features
 - [x] Added saving to a JSON file (optional extension)
 - [x] Tested every menu option, including wrong task numbers
-- [ ] Gave the partner pair access to this repository
-- [ ] Reviewed and merged the partner pair's Pull Request
-- [ ] Contributed to the partner pair's repository on a separate branch
+- [x] Added option 7 on a separate branch, `feature/show-pending-tasks`
+- [x] Opened, reviewed and merged Pull Request #1 into `main`
+- [x] Retrieved the merged `main` with `git pull`
 
-## Collaboration
+## Git workflow used
 
-| Role | Pair | Repository |
-| --- | --- | --- |
-| Owner of this repository | _names_ | https://github.com/yassine-tarki/task-manager |
-| Partner pair | _names_ | _link_ |
+This part was done individually. The branch, Pull Request, review and merge below
+were all carried out on this repository under the account `yassine-tarki`.
+
+| Step | Command / action |
+| --- | --- |
+| Create the branch | `git switch -c feature/show-pending-tasks` |
+| Record the change | `git add main.py` then `git commit` |
+| Publish the branch | `git push -u origin feature/show-pending-tasks` |
+| Open the Pull Request | [#1](https://github.com/yassine-tarki/task-manager/pull/1), targeting `main` |
+| Review the changes | comment left on the Pull Request diff |
+| Merge | merge commit `3e84050` on `main` |
+| Update the local copy | `git switch main` then `git pull origin main` |
