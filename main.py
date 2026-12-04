@@ -27,7 +27,7 @@ def ask_task_number():
     # Returns None and prints a clear message when the number does not exist,
     # so that the program never stops because of a wrong answer.
     if len(tasks) == 0:
-        print("The task list is empty.")
+        # display_tasks() has already said that the list is empty.
         return None
     answer = input("Task number: ").strip()
     if not answer.isdigit():
