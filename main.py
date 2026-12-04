@@ -10,7 +10,8 @@ tasks = []
 def show_menu():
     print()
     print("=== TASK MANAGER ===")
-    print("1. Add a task   2. Display   3. Search   4. Edit a task   0. Exit")
+    print("1. Add a task   2. Display   3. Search")
+    print("4. Edit a task   5. Delete a task   0. Exit")
 
 
 def ask_task_number():
@@ -80,6 +81,21 @@ def edit_task():
     print("Task updated successfully.")
 
 
+def delete_task():
+    display_tasks()
+    index = ask_task_number()
+    if index is None:
+        return
+    title = tasks[index]["title"]
+    # Ask for a confirmation so that a task is never deleted by mistake.
+    confirmation = input(f'Really delete "{title}"? (y/n): ').strip().lower()
+    if confirmation != "y":
+        print("Deletion cancelled.")
+        return
+    tasks.pop(index)
+    print(f'Task "{title}" deleted successfully.')
+
+
 def main():
     choice = ""
     while choice != "0":
@@ -93,6 +109,8 @@ def main():
             search_tasks()
         elif choice == "4":
             edit_task()
+        elif choice == "5":
+            delete_task()
         elif choice == "0":
             print("Goodbye!")
         else:
