@@ -30,12 +30,12 @@
 > Appendix B lists the branches, the Pull Request and the commits.
 >
 > Kind regards,
-> [your name]
+> Yassine Tarki
 
 ## 3. Before you send
 
-- [ ] Replace **Student** and **Student ID** on page 1 of the report
-- [ ] Replace `[your name]` at the end of the message above
+- [x] Name on page 1 of the report
+- [ ] Add your **Student ID** on page 1 of the report
 - [ ] Insert the six screenshots in section 6 of the report (links below)
 - [x] Repository is public — the teacher can open it without being added
 - [x] Links in the report and in the message are correct

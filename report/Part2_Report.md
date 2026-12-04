@@ -1,7 +1,7 @@
 # Git / GitHub Project – Part 2
 
 **Course:** Collaborative Tools with Git / GitHub — Year 1, Semester 1
-**Student:** Yassine Tarki *(replace with your full name as registered)*
+**Student:** Yassine Tarki
 **Student ID:** *(to complete)*
 **Date:** 4 December 2026
 **Repository:** https://github.com/yassine-tarki/task-manager
